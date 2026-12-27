@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local ASP.NET configuration containing credentials
+/WebApplication8/Web.config
+/WebApplication8/Web.Release.config

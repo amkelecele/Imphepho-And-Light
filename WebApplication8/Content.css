@@ -29,19 +29,22 @@ form {
 ================================ */
 
 .navbar {
-    height: 76px;
+    min-height: 76px;
     padding: 0 7%;
     background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #e9e5db;
+    position: relative;
+    z-index: 100;
 }
 
 .brand {
     font-size: 22px;
     font-weight: bold;
     color: #294d38;
+    white-space: nowrap;
 }
 
 .brand-icon {
@@ -50,10 +53,12 @@ form {
 
 .nav-links {
     display: flex;
-    gap: 32px;
+    align-items: center;
+    gap: 28px;
 }
 
-    .nav-links a {
+    .nav-links a,
+    .nav-greeting {
         font-size: 14px;
         color: #626960;
     }
@@ -67,8 +72,17 @@ form {
     padding: 12px 18px;
     border-radius: 8px;
     font-size: 14px;
+    white-space: nowrap;
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: #294d38;
+    cursor: pointer;
+}
 
 /* ===============================
    HERO
@@ -406,10 +420,40 @@ form {
 
     .navbar {
         padding: 0 20px;
+        gap: 12px;
     }
 
-    .nav-links {
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar .nav-links {
         display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        border-bottom: 1px solid #e9e5db;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
+    }
+
+        .navbar .nav-links.open {
+            display: flex;
+        }
+
+    .nav-links a,
+    .nav-greeting {
+        padding: 5px 0;
+    }
+
+    .basket {
+        padding: 10px 12px;
     }
 
     .hero {

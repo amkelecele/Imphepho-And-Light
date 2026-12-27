@@ -11,7 +11,7 @@
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
-    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/Content.css" rel="stylesheet" runat="server" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 </head>
@@ -36,41 +36,62 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                    <asp:PlaceHolder ID="phAdminLink" runat="server" Visible="false">
-                        <li>
-                            <a runat="server" href="~/AdminOrders.aspx">Admin Orders</a>
-                        </li>
-                    </asp:PlaceHolder>
-                    </ul>
-                    <asp:LoginView runat="server" ViewStateMode="Disabled">
-                        <AnonymousTemplate>
-                            <ul class="navbar-nav navbar-right">
-                                <li><a runat="server" class="nav-link" href="~/Account/Register">Register</a></li>
-                                <li><a runat="server" class="nav-link" href="~/Account/Login">Log in</a></li>
-                            </ul>
-                        </AnonymousTemplate>
-                        <LoggedInTemplate>
-                            <ul class="navbar-nav navbar-right">
-                                <li><a runat="server" class="nav-link" href="~/Account/Manage" title="Manage your account">Hello, <%: Context.User.Identity.GetUserName()  %> !</a></li>
-                                <li>
-                                    <asp:LoginStatus runat="server" CssClass="nav-link" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
-                                </li>
-                            </ul>
-                        </LoggedInTemplate>
-                    </asp:LoginView>
-                </div>
-            </div>
-        </nav>
+
+<nav class="navbar">
+
+    <a class="brand" runat="server" href="~/Products.aspx">
+        <span class="brand-icon">✦</span>
+        Impepho &amp; Light
+    </a>
+
+    <button type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+
+<asp:LoginView runat="server" ViewStateMode="Disabled">
+
+    <AnonymousTemplate>
+        <a runat="server" href="~/Account/Login.aspx">Log in</a>
+        <a runat="server" href="~/Account/Register.aspx">Register</a>
+    </AnonymousTemplate>
+
+    <LoggedInTemplate>
+        <a runat="server" href="~/Account/Manage" class="nav-greeting">
+            Hello, <%: Context.User.Identity.GetUserName() %>
+        </a>
+
+        <asp:LoginStatus
+            runat="server"
+            CssClass="nav-link"
+            LogoutAction="Redirect"
+            LogoutText="Log out"
+            LogoutPageUrl="~/Products.aspx"
+            OnLoggingOut="Unnamed_LoggingOut" />
+    </LoggedInTemplate>
+
+</asp:LoginView>
+
+
+        <asp:PlaceHolder ID="phAdminLink" runat="server" Visible="false">
+            <a runat="server" href="~/AdminOrders.aspx">Admin Orders</a>
+            <a runat="server" href="~/AdminProducts.aspx">Manage Products</a>
+        </asp:PlaceHolder>
+
+    </div>
+
+    <a class="basket" runat="server" href="~/Basket.aspx">
+        🛒 Basket
+    </a>
+
+</nav>
+
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
@@ -82,5 +103,22 @@
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder></body>
+    </asp:PlaceHolder>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const button = document.querySelector(".menu-toggle");
+        const menu = document.getElementById("navLinks");
+
+        button.addEventListener("click", function () {
+            menu.classList.toggle("open");
+
+            const isOpen = menu.classList.contains("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+            button.textContent = isOpen ? "✕" : "☰";
+        });
+    });
+</script>
+
+</body>
 </html>

@@ -16,53 +16,60 @@
 
 <form id="form1" runat="server">
 
-    <!-- NAVIGATION -->
-    <nav class="navbar">
+<!-- NAVIGATION -->
+<nav class="navbar">
 
-        <div class="brand">
-            <span class="brand-icon">✦</span>
-            Impepho & Light
-        </div>
+    <a href="Products.aspx" class="brand">
+        <span class="brand-icon">✦</span>
+        Impepho & Light
+    </a>
 
-<div class="nav-links">
-    <a href="Products.aspx">Home</a>
-    <a href="#catalogue">Catalogue</a>
-    <a href="#about">About</a>
+    <button type="button"
+    class="menu-toggle"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="navLinks">
+    ☰
+</button>
+    <div class="nav-links" id="navLinks">
 
-<% if (Context.User != null &&
+        <% if (Context.User != null &&
        Context.User.Identity.IsAuthenticated) { %>
 
-    <span>
+    <span class="nav-greeting">
         Hello, <%= Context.User.Identity.Name %>
     </span>
 
+    <a href="MyOrders.aspx">My Orders</a>
+    <a href="MyProfile.aspx">My Profile</a>
     <a href="Logout.aspx">Log out</a>
 
 <% } else { %>
 
-    <a href="Account/Login.aspx?ReturnUrl=~/Products.aspx">Log in</a>
-    <a href="Account/Register.aspx">Register</a>
+            <a href="Account/Login.aspx?ReturnUrl=~/Products.aspx">Log in</a>
+            <a href="Account/Register.aspx">Register</a>
 
-<% } %>
+        <% } %>
 
-    <% if (Context.User != null &&
-           Context.User.Identity.IsAuthenticated &&
-           Context.User.IsInRole("Admin")) { %>
+        <% if (Context.User != null &&
+               Context.User.Identity.IsAuthenticated &&
+               Context.User.IsInRole("Admin")) { %>
 
-        <a href="AdminOrders.aspx">Admin Orders</a>
+            <a href="AdminOrders.aspx">Admin Orders</a>
+            <a href="AdminProducts.aspx">Manage Products</a>
 
-    <% } %>
-</div>
+        <% } %>
 
-        <a href="Basket.aspx" class="basket">
-            🛒 Basket
+    </div>
 
-            <asp:Label ID="lblBasketCount"
-                runat="server"
-                Text="0" />
-        </a>
+    <a href="Basket.aspx" class="basket">
+        🛒 Basket
+        <asp:Label ID="lblBasketCount"
+            runat="server"
+            Text="0" />
+    </a>
 
-    </nav>
+</nav>
 
 
     <!-- HERO SECTION -->
@@ -282,6 +289,24 @@
     </footer>
 
 </form>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
 
+        const button = document.querySelector(".menu-toggle");
+        const menu = document.getElementById("navLinks");
+
+        button.addEventListener("click", function () {
+
+            menu.classList.toggle("open");
+
+            const isOpen = menu.classList.contains("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+            button.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+    });
+</script>
 </body>
 </html>

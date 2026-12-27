@@ -8,15 +8,26 @@
     <!-- For more information on Entity Framework configuration, visit http://go.microsoft.com/fwlink/?LinkID=237468 -->
     <section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
   </configSections>
-  <connectionStrings>
-    <add name="StoreConnection" connectionString="Data Source=(LocalDb)\MSSQLLocalDB;Initial Catalog=ImpephoAndLight;Integrated Security=True"
-      providerName="System.Data.SqlClient" />
-    <add name="ImpephoAndLightConnectionString" connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ImpephoAndLight;Integrated Security=True"
-      providerName="System.Data.SqlClient" />
-  </connectionStrings>
-  <system.web>
+	<connectionStrings>
+		<add name="StoreConnection"
+			 connectionString="Server=YOUR_SERVER;Database=YOUR_DATABASE;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;Encrypt=True;MultipleActiveResultSets=True"
+			 providerName="System.Data.SqlClient" />
+
+		<add name="ImpephoAndLightConnectionString"
+			 connectionString="Server=YOUR_SERVER;Database=YOUR-DATABASE;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;Encrypt=True;MultipleActiveResultSets=True"
+			 providerName="System.Data.SqlClient" />
+
+		<add name="DefaultConnection"
+			 connectionString="Server=YOUR_SERVER;Database=YOUR_DATABASE;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;Encrypt=True;MultipleActiveResultSets=True"
+			 providerName="System.Data.SqlClient" />
+	</connectionStrings>  <system.web>
+	<machineKey
+    validationKey="GENERATE_YOUR_OWN_VALIDATION_KEY"
+    decryptionKey="GENERATE_YOUR_OWN_DECRYPTION_KEY"
+    validation="HMACSHA256"
+    decryption="AES" />
     <authentication mode="None" />
-    <compilation debug="true" targetFramework="4.7.2" />
+    <compilation debug="false" targetFramework="4.7.2" />
     <httpRuntime targetFramework="4.7.2" />
     <pages>
       <namespaces>

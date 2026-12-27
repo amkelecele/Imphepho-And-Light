@@ -1,10 +1,14 @@
 ﻿
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.Owin;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using System.Web.UI;
+using WebApplication8.Models;
 
 namespace WebApplication8
 {
@@ -33,6 +37,63 @@ namespace WebApplication8
             {
                 pnlDeliveryAddress.Visible =
                     rblFulfillment.SelectedValue == "Delivery";
+
+                if (Context.User != null &&
+                    Context.User.Identity.IsAuthenticated)
+                {
+                    LoadCustomerProfile();
+                }
+            }
+        }
+        private void LoadCustomerProfile()
+        {
+            string userID = Context.User.Identity.GetUserId();
+
+            // Load email and phone from ASP.NET Identity.
+            var manager = Context.GetOwinContext()
+                .GetUserManager<ApplicationUserManager>();
+
+            var user = manager.FindById(userID);
+
+            if (user != null)
+            {
+                txtEmail.Text = user.Email ?? "";
+                txtPhone.Text = user.PhoneNumber ?? "";
+            }
+
+            // Load personal and delivery details.
+            string query = @"
+        SELECT FullName, DeliveryAddress, City, PostalCode
+        FROM CustomerProfiles
+        WHERE UserID = @UserID;";
+
+            using (SqlConnection connection =
+                new SqlConnection(ConnectionString))
+            using (SqlCommand command =
+                new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@UserID",
+                    SqlDbType.NVarChar, 128).Value = userID;
+
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        txtCustomerName.Text =
+                            Convert.ToString(reader["FullName"]);
+
+                        txtAddress.Text =
+                            Convert.ToString(reader["DeliveryAddress"]);
+
+                        txtCity.Text =
+                            Convert.ToString(reader["City"]);
+
+                        txtPostalCode.Text =
+                            Convert.ToString(reader["PostalCode"]);
+                    }
+                }
             }
         }
         protected void rblFulfillment_SelectedIndexChanged(
@@ -51,6 +112,9 @@ namespace WebApplication8
             string phone = txtPhone.Text.Trim();
 
             string fulfillmentMethod = rblFulfillment.SelectedValue;
+            string userID = Context.User.Identity.IsAuthenticated
+    ? Context.User.Identity.GetUserId()
+    : null;
 
             string address = txtAddress.Text.Trim();
             string city = txtCity.Text.Trim();
@@ -209,6 +273,7 @@ namespace WebApplication8
                             
 INSERT INTO Orders
 (
+    UserID,
     FulfillmentMethod,
     CustomerName,
     Email,
@@ -221,6 +286,7 @@ INSERT INTO Orders
 OUTPUT INSERTED.OrderID
 VALUES
 (
+    @UserID,
     @FulfillmentMethod,
     @CustomerName,
     @Email,
@@ -229,8 +295,7 @@ VALUES
     @City,
     @PostalCode,
     @TotalAmount
-);
-;";
+);";
 
                         int orderID;
 
@@ -238,6 +303,8 @@ VALUES
                             new SqlCommand(
                                 orderQuery, connection, transaction))
                         {
+                            command.Parameters.Add("@UserID", SqlDbType.NVarChar, 128).Value =
+                                (object)userID ?? DBNull.Value;
                             command.Parameters.AddWithValue(
                                 "@FulfillmentMethod", fulfillmentMethod);
                             command.Parameters.AddWithValue(

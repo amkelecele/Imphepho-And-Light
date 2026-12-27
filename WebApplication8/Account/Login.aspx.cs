@@ -38,18 +38,39 @@ namespace WebApplication8.Account
                 {
                     case SignInStatus.Success:
                         {
+
                             string returnUrl = Request.QueryString["ReturnUrl"];
 
-                            if (!string.IsNullOrEmpty(returnUrl) &&
-                                returnUrl.StartsWith("~/") &&
-                                !returnUrl.StartsWith("~//"))
+                            // Administrators go to the admin dashboard by default.
+                            if (Context.User.IsInRole("Admin"))
                             {
-                                Response.Redirect(returnUrl);
+                                if (!string.IsNullOrEmpty(returnUrl) &&
+                                    returnUrl.StartsWith("~/") &&
+                                    !returnUrl.StartsWith("~//") &&
+                                    !returnUrl.StartsWith("~/Account/"))
+                                {
+                                    Response.Redirect(returnUrl);
+                                }
+                                else
+                                {
+                                    Response.Redirect("~/AdminDashboard.aspx");
+                                }
                             }
                             else
                             {
-                                Response.Redirect("~/Products.aspx");
+                                // Customers retain the normal ReturnUrl behaviour.
+                                if (!string.IsNullOrEmpty(returnUrl) &&
+                                    returnUrl.StartsWith("~/") &&
+                                    !returnUrl.StartsWith("~//"))
+                                {
+                                    Response.Redirect(returnUrl);
+                                }
+                                else
+                                {
+                                    Response.Redirect("~/Products.aspx");
+                                }
                             }
+
 
                             break;
                         }
